@@ -1,0 +1,64 @@
+\section{The polynomial and the smoothed difference}\label{sec:smooth}
+Let $v$ be a unit vector, $U=v\cdot X$ and $B=\sum_iv_i^4$. For $0<z<1$ put $\rho=1-z^2$ and
+\[
+ \Psi_z(x)=2\Phi\Bigl(\frac{zx}{\sqrt\rho}\Bigr)-1 .
+\]
+
+\begin{lemma}\label{lem:poly}
+For $0<z<1$
+\begin{equation}\label{eq:poly}
+ \abs{H(zv)(X)-\Psi_z(U)}\le\frac{\kappa z^3}{3\rho^{3/2}}\sqrt B .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The polynomial has the integral representation
+\begin{equation}\label{eq:rep}
+ H(zv)(X)=K\int_0^\infty e^{-t^2/2}\,\im\prod_j(1+\ii ztv_jX_j)\,\frac{dt}t .
+\end{equation}
+Indeed the terms of even degree in the product are real, and the coefficient in odd degree $j$ is $z^j(-1)^{(j-1)/2}KI_{j-1}(1)=z^j\gamma_j$. Let $w_j=ztv_j$ and $\eta(x)=e^{\ii x+x^2/2}$ for real $x$. As $\sum_jw_jX_j=ztU$ and $\sum_jw_j^2=z^2t^2$, we have $e^{-t^2/2}\prod_j\eta(w_jX_j)=e^{-\rho t^2/2+\ii ztU}$. By~\eqref{eq:int} therefore
+\begin{equation}\label{eq:diff}
+ H(zv)(X)-\Psi_z(U)=K\int_0^\infty e^{-t^2/2}\,\im\Bigl(\prod_j(1+\ii w_jX_j)-\prod_j\eta(w_jX_j)\Bigr)\frac{dt}t .
+\end{equation}
+Exchange one factor at a time. The difference of the two products is
+\begin{equation}\label{eq:exchange}
+ \sum_jE_jP_j,\qquad E_j=1+\ii w_jX_j-\eta(w_jX_j),\qquad P_j=\prod_{i<j}(1+\ii w_iX_i)\prod_{i>j}\eta(w_iX_i).
+\end{equation}
+The function $\Theta(x)=(1+\ii x)/\eta(x)$ has the derivative $-\ii x^2e^{-\ii x-x^2/2}$, so $\abs{\Theta(x)-1}\le\abs x^3/3$. Moreover $\abs{1+\ii x}\le e^{x^2/2}=\abs{\eta(x)}$. Hence
+\begin{equation}\label{eq:factor}
+ \abs{E_j}\le\frac{\abs{w_j}^3}3\,e^{w_j^2/2},\qquad e^{w_j^2/2}\abs{P_j}\le e^{z^2t^2/2} .
+\end{equation}
+Since $\sum_j\abs{v_j}^3\le\sqrt B$, the difference of the products is at most $\frac13z^3t^3\sqrt B\,e^{z^2t^2/2}$, and $KI_2(\rho)=\kappa\rho^{-3/2}$ gives~\eqref{eq:poly}.
+\end{proof}
+
+For the next two proofs fix $X$ and let the $Y_i$ be independent bits of mean $sX_i$. Let $T=v\cdot Y$ and $\sigma=\sqrt{1-s^2}=\sqrt7/4$. Then $T=sU+\sigma W$, where $W$ is the sum of Section~\ref{sec:normal} with $\tau=s$ and $x=X$, and $T_sF(X)=\E_YF(Y)$. If $X$ is averaged too, $Y$ is uniform.
+
+\begin{proof}[Proof of Proposition~\ref{prop:smooth}]
+Let $\beta=(1-F(Y)\sgn T)\min(\abs T,1)$ and $\alpha_X=\E_Y\beta$. Then $\E\alpha_X=\alpha$. For $0<t\le1$
+\[
+ \sgn(T-t)-\frac\beta t\le F(Y)\le\sgn(T+t)+\frac\beta t .
+\]
+The second inequality is clear for $T>-t$. For $T\le-t$ we have $\beta/t\ge1+F(Y)$. The first one follows by symmetry. By Lemma~\ref{lem:BE} the conditional means of $\sgn(T\pm t)$ differ from $2\Phi((sU\pm t)/\sigma)-1$ by at most $10\sqrt B$. This differs from $\Psi_s(U)$ by at most $Lt$ with $L=\kappa/\sigma>1$. So
+\[
+ \abs{T_sF(X)-\Psi_s(U)}\le10\sqrt B+Lt+\frac{\alpha_X}t .
+\]
+If $0<\alpha_X\le L$ take $t=\sqrt{\alpha_X/L}$. If $\alpha_X=0$ let $t\to0$. In both cases
+\[
+ \abs{T_sF(X)-\Psi_s(U)}\le10\sqrt B+2\sqrt{L\alpha_X},
+\]
+and this is trivial for $\alpha_X>L$, where the right side exceeds $2$. Take the norm in $L^2$, add~\eqref{eq:poly} for $z=s$, where $H(sv)=T_sH(v)$, and divide by $s^3$. The coefficients are $s^{-3}\bigl(10+\frac{\kappa s^3}{3\sigma^3}\bigr)\le25$ and $2s^{-3}\sqrt L\le6$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:two}]
+Let $F_e(y)=\frac12(F(y)+F(-y))$ and $F_o(y)=\frac12(F(y)-F(-y))$. Then $P_2F=P_2F_e$. Since $\abs{F_e}+\abs{F_o}\le1$, we have $\abs{F_e(y)}\le1-F_o(y)\sgn(v\cdot y)$. The function $F_e(y)\sgn(v\cdot y)\min(\abs{v\cdot y},1)$ is odd, so for uniform $Y$
+\[
+ \E\abs{F_e(Y)}\min(\abs{v\cdot Y},1)\le\alpha .
+\]
+Now fix $X$, let $Y$ be as above and $\beta_X=\E_Y\abs{F_e(Y)}\min(\abs T,1)$. For $0<t\le1$ the bound~\eqref{eq:conc}, applied to $W=(T-sU)/\sigma$, gives
+\[
+ \abs{T_sF_e(X)}\le\Pr_Y(\abs T\le t)+\frac{\beta_X}t\le\frac t\sigma+\sqrt{\frac{1+s^2}{1-s^2}}\,\sqrt B+\frac{\beta_X}t .
+\]
+Take $t=\sqrt{\sigma\beta_X}\le1$, or $t\to0$ if $\beta_X=0$. As $\E\beta_X\le\alpha$, the norm in $L^2$ gives
+\[
+ \norm{P_2F}\le s^{-2}\norm{T_sF_e}\le s^{-2}\Bigl(\sqrt{\frac{1+s^2}{1-s^2}}\,\sqrt B+2\sqrt{\frac\alpha\sigma}\Bigr)\le3.4\sqrt B+4.4\sqrt\alpha .\qedhere
+\]
+\end{proof}

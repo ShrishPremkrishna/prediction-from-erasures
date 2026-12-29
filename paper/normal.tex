@@ -1,0 +1,72 @@
+\section{Normal approximation for biased bits}\label{sec:normal}
+Fix $0\le\tau<1$, signs $x_1,\ldots,x_n$ and a unit vector $v$. We need $\tau=0$ and $\tau=s$. Let $Y_i$ be independent signs with $\Pr(Y_i=1)=(1+\tau x_i)/2$, and
+\[
+ \xi_i=\frac{v_i(Y_i-\tau x_i)}{\sqrt{1-\tau^2}},\qquad W=\sum_i\xi_i,\qquad W_i=W-\xi_i,\qquad B=\sum_iv_i^4,\qquad\ell=\frac2{\sqrt{1-\tau^2}} .
+\]
+Then $\E W=0$ and $\E W^2=1$, so $\E\abs W\le1$. The variable $\xi_i$ has mean zero, variance $v_i^2$ and two values $\xi_i^-\le\xi_i^+$ at distance $\ell\abs{v_i}$. For a function $P$ on the line and $v_i\ne0$ let
+\[
+ Q_iP=\frac{P(W_i+\xi_i^+)-P(W_i+\xi_i^-)}{\xi_i^+-\xi_i^-} .
+\]
+In sums over $i$ with a factor $v_i^2$ the terms with $v_i=0$ are zero.
+
+\begin{lemma}\label{lem:parts}
+For every function $P:\R\to\R$ and all real numbers $c_i$
+\begin{equation}\label{eq:parts}
+ \E\Bigl(\sum_ic_i\xi_i\Bigr)P(W)=\sum_ic_iv_i^2\,\E\,Q_iP .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A variable with mean zero, variance $v_i^2$ and the two values $\xi_i^-<\xi_i^+$ satisfies, given the other bits, $\E_{\xi_i}\xi_iP(W_i+\xi_i)=v_i^2\,Q_iP$. Take the mean over the other bits, multiply by $c_i$ and sum.
+\end{proof}
+
+For $z\in\R$ let $S_i(z)=\abs{\sgn(W_i+\xi_i^+-z)-\sgn(W_i+\xi_i^--z)}\in\{0,1,2\}$.
+
+\begin{lemma}[the jumps, and concentration]\label{lem:conc}
+For all real $z$ and all $c_i\ge0$
+\begin{equation}\label{eq:jump}
+ \sum_ic_iv_i^2\,\E S_i(z)\le\ell\,\Bigl(\sum_ic_i^2v_i^4\Bigr)^{1/2},
+\end{equation}
+and for all $h\ge0$
+\begin{equation}\label{eq:conc}
+ \Pr(\abs{W-z}\le h)\le h+\sqrt{\frac{1+\tau^2}{1-\tau^2}}\,\sqrt B .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $P(y)=\sgn(y-z)$ we have $\ell\abs{v_i}\,Q_iP=S_i(z)$. By~\eqref{eq:parts} with $c_i\ell\abs{v_i}$ in place of $c_i$ the left side of~\eqref{eq:jump} is the mean of $\sgn(W-z)\sum_ic_i\ell\abs{v_i}\xi_i$. The $\xi_i$ are uncorrelated, so Cauchy's inequality gives the bound.
+
+For~\eqref{eq:conc} let $h'>h$ and $P(y)=\max(-h',\min(h',y-z))$. Then $Q_iP\in[0,1]$ is the part of the segment from $W_i+\xi_i^-$ to $W_i+\xi_i^+$ that lies in $[z-h',z+h']$. Let $v_i\ne0$ and let $\pi_i^\pm$ be the probability of the value $\xi_i^\pm$. We claim that, given the other bits,
+\[
+ \Pr_{\xi_i}(\abs{W-z}\le h)-Q_iP\le\tfrac12\pi_i^-S_i(z+h')+\tfrac12\pi_i^+S_i(z-h') .
+\]
+If no end of the segment lies in $[z-h,z+h]$, or if both ends lie in $[z-h',z+h']$, the left side is at most zero. If the lower end lies in $[z-h,z+h]$ and the upper end is above $z+h'$, the left side is at most $\pi_i^-$ and $S_i(z+h')=2$. The remaining case is symmetric. Multiply by $v_i^2$, take the mean and sum. By~\eqref{eq:parts} with $c_i=1$ and~\eqref{eq:jump}
+\[
+ \Pr(\abs{W-z}\le h)\le\E WP(W)+\frac\ell2\Bigl(\sum_i(\pi_i^-)^2v_i^4\Bigr)^{1/2}+\frac\ell2\Bigl(\sum_i(\pi_i^+)^2v_i^4\Bigr)^{1/2} .
+\]
+Here $\E WP(W)\le h'\,\E\abs W\le h'$. For $v_i\ne0$ the numbers $\pi_i^\pm$ are $(1\pm\tau)/2$ in some order, so $(\pi_i^-)^2+(\pi_i^+)^2=(1+\tau^2)/2$, and as $x+y\le\sqrt{2(x^2+y^2)}$ the last two terms are at most $\frac\ell2\sqrt{(1+\tau^2)B}$. Let $h'\to h$.
+\end{proof}
+
+\begin{lemma}\label{lem:BE}
+$\abs{\E\sgn(W-z)-(1-2\Phi(z))}\le3.3\,\ell\sqrt B$ for all $z$. If $\tau=s$, the right side is at most $10\sqrt B$.
+\end{lemma}
+\begin{proof}
+Let
+\[
+ P(y)=\frac{2\,\Phi(\min(y,z))\,\bigl(1-\Phi(\max(y,z))\bigr)}{\varphi(y)},\qquad D(y)=yP(y)-\sgn(y-z)+1-2\Phi(z).
+\]
+This is Stein's solution: $P$ is continuous and $P'=D$ away from $z$. We need $0\le P\le2.6$ and $\abs D\le2$. The classical bounds for the normal tail give for $y\ge0$
+\begin{equation}\label{eq:mills}
+ \frac{1-\Phi(y)}{\varphi(y)}=\int_0^\infty e^{-yu-u^2/2}\,du\le\sqrt{\frac\pi2}<1.3,\qquad
+ \frac{y\,(1-\Phi(y))}{\varphi(y)}\le1 .
+\end{equation}
+The first bound gives $P\le2\Phi(1-\Phi)/\varphi\le2.6$ for $y\ge0$. For $0\le y\le z$ the second bound and $1-\Phi(z)\le1-\Phi(y)$ give $0\le yP(y)\le2\Phi(y)\le2\Phi(z)$, and for $y>z$, $y\ge0$, they give $0\le yP(y)\le2\Phi(z)$. So $\abs D\le2$ for $y\ge0$. For $y<0$ reflect $y$ and $z$.
+
+As $\abs{P'}\le2$ and $P\le2.6$, for all $y$ and $y'$
+\[
+ \abs{D(y)-D(y')}\le(2\abs y+2.6)\abs{y-y'}+\abs{\sgn(y-z)-\sgn(y'-z)} .
+\]
+The number $Q_iP$ is the mean of $P'$ over the segment, and $W$ is one of its ends. The mean distance of the points of the segment from $W$ is $\ell\abs{v_i}/2$. Hence $\abs{Q_iP-D(W)}\le(\abs W+1.3)\,\ell\abs{v_i}+S_i(z)$. By~\eqref{eq:parts} with $c_i=1$
+\[
+ \E\sgn(W-z)-(1-2\Phi(z))=\E WP(W)-\E D(W)=\sum_iv_i^2\,\E\bigl(Q_iP-D(W)\bigr).
+\]
+By~\eqref{eq:jump} and $\sum_i\abs{v_i}^3\le\sqrt B$ this is at most $2.3\,\ell\sqrt B+\ell\sqrt B$ in absolute value. For $\tau=s$ we have $3.3\,\ell=3.3\cdot8/\sqrt7<10$.
+\end{proof}

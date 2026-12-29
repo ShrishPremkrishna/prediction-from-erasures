@@ -1,0 +1,15 @@
+\section{Scope}\label{sec:scope}
+The balance of $f$ is needed: the constant $f=1$ has $\V_p(f)=1>G(\sqrt p)$ for $p<1$.
+
+This paper does not treat general balanced functions for $1/40000<p<\frac12$. We did not optimize the constants. The loss $.019b$ in~\eqref{eq:sparse} has to absorb the contributions of the higher degrees, and in our proof it does so for small $p$, because they have a factor $p$ or $\sqrt p$.
+
+The proof compares $f$ with signs of linear forms $v\cdot x$ in which all entries of the unit vector $v$ are small. At $p=\frac12$ the form $x_i$, with a single nonzero entry, gives equality.
+
+\begin{proposition}\label{prop:dictator}
+Let $n\ge1$ and let $f(x)=x_i$ for one coordinate $i$. Then $\V_p(f)=p$ for $0\le p\le1$. This equals $G(\sqrt p)$ for $p=\frac12$, and it is greater than $G(\sqrt p)$ for $\frac12<p<1$.
+\end{proposition}
+\begin{proof}
+The conditional expectation of $X_i$ is $X_i$ if the bit $i$ is revealed and $0$ otherwise, so $\V_p(f)=p$. For $\frac12\le p<1$ let $t=\arcsin\sqrt p\in[\frac\pi4,\frac\pi2)$ and $y=2t-\frac\pi2\in[0,\frac\pi2)$. Then $\sin y=-\cos2t=2p-1$ and $\frac2\pi y=2G(\sqrt p)-1$. For $p=\frac12$ both are zero. For $p>\frac12$ we have $0<y<\frac\pi2$, and Jordan's inequality $\sin y>\frac2\pi y$ gives $p>G(\sqrt p)$.
+\end{proof}
+
+A proof of the conjecture up to $p=\frac12$ would therefore have to treat such functions as well. The theorem also does not say which balanced function on $n$ bits is best for given $n$ and $p$.

@@ -1,0 +1,72 @@
+\section{The question and the results}\label{sec:intro}
+Let $X$ be uniform on $\{-1,1\}^n$ and let $I$ be a random set of coordinates, independent of $X$, that contains each coordinate independently with probability $p$. We see $I$ and the bits $X_I=(X_i)_{i\in I}$. The other bits are erased. For $f:\{-1,1\}^n\to[-1,1]$ put
+\[
+ \V_p(f)=\E\bigl|\E[f(X)\mid I,X_I]\bigr|=\max_g\E f(X)\,g_I(X),
+\]
+where the maximum is over all predictions, that is, families of functions $g_I:\{-1,1\}^n\to[-1,1]$ such that $g_I$ depends only on the coordinates in $I$. It is attained by the sign of the conditional expectation. If $f$ has values $\pm1$, the best prediction of $f(X)$ by a sign is right with probability $(1+\V_p(f))/2$. We call $f$ \emph{balanced} if $\E f(X)=0$, and put
+\[
+ G(t)=\frac2\pi\arcsin t .
+\]
+For majority on $n$ bits, $n$ odd, $\V_p$ tends to $G(\sqrt p)$ as $n\to\infty$, see~\cite[Section~5.1]{OW} and~\cite[Section~1.4]{KKM}.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge0$ and $f:\{-1,1\}^n\to[-1,1]$.
+\begin{enumerate}
+\item If $f$ is balanced and $0<p\le1/40000$, then $\V_p(f)<\frac2\pi\arcsin\sqrt p$.
+\item If $f$ is odd and $0<p\le1/5000$, then $\V_p(f)<\frac2\pi\arcsin\sqrt p$.
+\end{enumerate}
+\end{theorem}
+
+There is no condition on the influences of $f$, and the ranges of $p$ do not depend on $n$. Kamath, Kumar and Manurangsi~\cite[Conjecture~2, ``Refined NICD-E'']{KKM} conjectured $\V_p(f)\le G(\sqrt p)$ for all $0<p<\frac12$, all odd $n$ and all balanced $f$ with values $\pm1$. Theorem~\ref{thm:main}(i) proves this for $p\le1/40000$, with strict inequality. This paper does not treat general balanced functions for $1/40000<p<\frac12$. Together with the known limit for majorities, Theorem~\ref{thm:main}(i) gives the exact value of the supremum.
+
+\begin{corollary}\label{cor:sup}
+For $0<p\le1/40000$ the supremum of $\V_p(f)$ over all $n$ and all balanced $f:\{-1,1\}^n\to\{-1,1\}$ is $\frac2\pi\arcsin\sqrt p$. It is not attained.
+\end{corollary}
+
+So for these $p$ no balanced function exceeds the limit of majorities. This does not say that majority is best among the functions on $n$ bits. For fixed odd $n\ge5$ it is not, except for small $p$: Ivanisvili and Xie~\cite{IX} found a halfspace on five bits that beats majority at $p=\frac25$, and by~\cite[Theorem~9]{KKM} for every odd $n\ge5$ an odd halfspace beats majority on $n$ bits for all $p$ between $4/((n-3)^2+6)$ and $\frac12$.
+
+The second consequence is about noise. A \emph{halfspace} is a function $f(x)=\sgn(a\cdot x-t)$ with $a\in\R^n$, $t\in\R$ and one fixed value $1$ or $-1$ at all ties $a\cdot x=t$. Let $S_r(f)=\sum_Ar^{\abs A}\widehat f_A^{\,2}$ be its noise stability, where $\widehat f_A=\E f(X)\prod_{i\in A}X_i$. This is the mean of $f(X)f(X')$ if $X'$ arises from $X$ by flipping each bit independently with probability $(1-r)/2$.
+
+\begin{corollary}\label{cor:half}
+Every halfspace, in every dimension, with any threshold and either value at ties, satisfies $S_r(f)>\frac2\pi\arcsin r$ for $1-\frac1{2500}\le r<1$. Equivalently, for $0<\varepsilon\le1/5000$ independent flips with probability $\varepsilon$ change its value with probability less than $\frac2\pi\arcsin\sqrt\varepsilon$.
+\end{corollary}
+
+Gopi~\cite[Conjecture~3]{Go} conjectured $S_r(f)\ge\frac2\pi\arcsin r$ for all halfspaces and $0\le r\le1$. The strict inequality on some interval $r_0\le r<1$ is Theorem~1.1 of~\cite{N}, whose proof is by contradiction and gives no value for $r_0$.
+
+AI systems found the proofs and wrote the paper. Every statement of ours is proved in Lean. Results of others that we only cite are not: the limit for majorities is a hypothesis in the Lean form of Corollary~\ref{cor:sup}. No person has checked the paper. Section~\ref{sec:formal} describes the formal proof.
+
+\subsection{Background}\label{sec:background}
+Yang~\cite{Yang} introduced the model with erasures. We could read only the draft of 8 December 2003, not the journal version. Its Theorem~2 gives $\E fg_I\le\sqrt p$ if both $f$ and the prediction are balanced. The proof uses only the balance of $f$, so $\V_p(f)\le\sqrt p$. In this form the bound is~\cite[Theorem~5.2]{OW}, where it is credited also to O'Donnell. O'Donnell and Wright~\cite[Section~5.1]{OW} proved for balanced $f$ that $\V_p(f)\le p$ for $p\ge\frac12$, with equality for dictators. For $p<\frac12$ they expected majority to be best. The question is also in O'Donnell's list of open problems~\cite{List}. After the counterexamples for fixed $n$, \cite{KKM} replaced the majority on $n$ bits by its limit. For small $p$ majority is best: Ivanisvili and Xie~\cite[Theorem~7]{IX} proved this for each odd $n$ and all $p$ below some $p_0(n)>0$. An explicit range is in~\cite[Theorem~10(iii)]{KKM}, which proves $\V_p(f)\le\V_p(\mathrm{Maj}_n)$ for all balanced $f$ with values $\pm1$, odd $n\ge5$ and $p<2/((n+2)(n-1))$, a range that shrinks as $n$ grows. If all influences of a balanced $f$ are small, depending on $p$ and $\eta$, then $\V_p(f)\le G(\sqrt p)+\eta$ for every $p$, by the theorem ``Majority is Most Predictable'' of Mossel~\cite[Theorem~1.1]{Mos}. For another quantity, the Fourier weight above degree $m$, Eriksson~\cite[Theorem~1]{ErT} proved that among balanced functions with values $\pm1$ and influences at most $10^{-m}$ the least value is asymptotic to the limit of majorities as $m\to\infty$, and that functions near this value are close to the signs of their linear parts.
+
+Without a condition on influences the asymptotics for small $p$ were known. Wen~\cite[Theorem~8.1]{Wen} proved
+\[
+ \V_p(f)\le\frac2\pi\sqrt{\frac p{1-2p}}+4p\qquad(0<p<\tfrac12)
+\]
+for all balanced $f$ with values in $[-1,1]$ and all $n$, so the supremum is $\frac2\pi\sqrt p+O(p)$, and described all sequences that attain the constant~\cite[Theorem~8.3]{Wen}. Eriksson~\cite[Theorem~2]{Er} proved that the supremum over balanced $f$ with values $\pm1$ is $\frac2\pi\sqrt p+\frac1{3\pi}p^{3/2}+O(p^{31/20})$ as $p\to0$. These are the first two terms of $G(\sqrt p)$. Both authors point out that the exact inequality stays open: Wen writes that the bound ``does not prove the exact conjectured inequality at any fixed positive $h$'' (here $p$), and Eriksson that ``whether the excess vanishes identically is a separate question''. Theorem~\ref{thm:main}(i) answers it for $p\le1/40000$: the excess vanishes.
+
+For halfspaces, Peres~\cite{Peres} proved that flips with probability $\varepsilon$ change the value with probability $O(\sqrt\varepsilon)$. Shmalo~\cite{Shmalo} obtained the bound $\frac2\pi\sqrt\varepsilon+C\varepsilon^{3/5}$, and Schlesinger~\cite{Schl} one with another error term, in Lean. Eriksson~\cite{Er} proved $\sqrt{\varepsilon/2}$ for all $\varepsilon\le\frac12$ and the two terms above. For balanced halfspaces and odd $n\ge5$, \cite[Theorem~10(i)]{KKM} gives $S_r(f)\ge S_r(\mathrm{Maj}_n)$ for $r>1-8/((n+7)(n-1))$, an explicit interval that depends on $n$.
+
+We searched arXiv, AIRR.SCIENCE, Zenodo, Hexagon, GitHub and the web on December 28, 2026, and the papers that OpenAlex lists as citing~\cite{IX,KKM,OW,Yang}, for the exact inequality on a range of $p$ that does not depend on $n$. We found it stated only as a conjecture or an open question. The search was not exhaustive.
+
+\subsection{What is common with earlier proofs, and what differs}\label{sec:credit}
+Wen and Eriksson both take one direction from the linear coefficients of the prediction, and so do we. Let $q_i=p^{-1/2}\,\E g_I(X)X_i$, so $\abs{q_i}\le\sqrt p$. Suppose that $f$ is balanced, that $\E fg_I\ge G(\sqrt p)$ and that $p$ is small. Then $\abs q$ has a positive lower bound (Section~\ref{sec:walsh}), and we put $v=q/\abs q$. Under this assumption three facts are common to~\cite[Sections~3, 6 and~8]{Wen}, \cite[Sections~3 and~5]{Er} and this paper. The entries of $v$ are at most of order $\sqrt p$. The normalized sum $p^{-1/2}\sum_{i\in I}v_iX_i$ of the revealed bits has a mean absolute value below $\sqrt{2/\pi}$, up to a factor $(1-2p)^{-1/2}$ in~\cite{Wen}, by at least a constant times $\sum_iv_i^4/p$ (\cite[Lemma~6.1]{Wen}, \cite[Lemma~2]{Er}, and~\eqref{eq:sparse} below with an explicit constant). And a disagreement of $f$ or $g_I$ with the sign of its sum in the direction $v$ has a cost. In this paper the cost is the mean of the disagreement with the weight $\min(\abs U,1)$, where $U$ is the normalized sum (Section~\ref{sec:cube}), so it is zero at ties. This suggests that near the maximum $f$ and $g_I$ are close to halfspaces with one direction $v$ for which $\sum_iv_i^4/p$ is small. For halfspaces, \cite{N} also took the test direction from linear coefficients.
+
+The difference is in the higher degrees. Wen bounds the contribution of all degrees from two on by Cauchy's inequality, which costs a term of order $p$. Eriksson bounds the degree two by comparing $f$ and $g_I$ with signs, bounds the coefficients of degree three of each of the two functions separately, by an auxiliary noise operator, and bounds the degrees from four on by Cauchy's inequality. In both arguments an error term remains. We subtract from $f$ and from $g_I$ the same explicit polynomial in the direction $v$, up to a scalar factor, in all odd degrees at once. Its own contribution is $G(\sqrt p)$ up to a loss that is accounted for. What is left of the higher degrees is a sum of products of two remainders, one of $f$ and one of the prediction. Each remainder is bounded by square roots of the same losses that enter the main term linearly with a negative sign, and the product has a factor $p$ or $\sqrt p$ in front. For small $p$ it is therefore absorbed, and no error term remains.
+
+\subsection{The idea}\label{sec:idea}
+Let $f$ and $p$ be as in one of the two parts of Theorem~\ref{thm:main} and suppose that $\E fg_I\ge G(\sqrt p)$ for some prediction. Then $q\ne0$, and with $v=q/\abs q$ we look for a contradiction. Write $d=\sqrt p$, $\kappa=\sqrt{2/\pi}$, $B=\sum_iv_i^4$ and $b=B/p$, and let $v_I$ be the vector $v$ with the entries outside $I$ replaced by zero. By averaging over $I$ first,
+\[
+ \E fg_I=\sum_Ad^{\abs A}\widehat f_Aq_A,\qquad q_A=d^{-\abs A}\,\E_I\widehat{g_I}_A,\qquad\sum_Aq_A^2\le1 .
+\]
+Let $H(v)$ be the polynomial $\sum_A\gamma_{\abs A}\prod_{i\in A}v_iX_i$, where $\gamma_1=\kappa$, $\gamma_{j+2}=-j\gamma_j$ for odd $j$ and $\gamma_j=0$ for even $j$. It has two roles. On the full cube $H(dv)$ is nearly the error function of $v\cdot X$ that one gets from a sign by noise with correlation $d$. On the cube of the revealed bits, for $0<\abs{v_I}\le\frac12$, $H(v_I)$ is nearly the error function of $v_I\cdot X$ at the random scale $\abs{v_I}$, where $\E_I(\abs{v_I}^2/p-1)^2=(1-p)b$ (Lemma~\ref{lem:masks}). The exact identity
+\[
+ \E fg_I=\lambda\langle f,H(dv)\rangle+\E_I\langle g_I,H(v_I)\rangle-\lambda\langle H(v),H(dv)\rangle
+ +\sum_{\abs A\ge2}d^{\abs A}\bigl(\widehat f_A-H(v)_A\bigr)\bigl(q_A-\lambda H(v)_A\bigr)
+\]
+with $\lambda=\abs q/\kappa$ has no term of degree one in the last sum, because $q_i=\lambda\kappa v_i$. Let $\alpha$ and $C$ measure how much $f$ and the $g_I$ disagree with the signs of $v\cdot X$ and $v_I\cdot X$. The first three terms together are at most
+\[
+ G(d)-d\,(c_1b+c_2\alpha+c_3C)
+\]
+with explicit positive constants. The coefficient differences of $f$ have norm $O(\sqrt B+\sqrt\alpha)$ after smoothing, those of $q$ have norm $O(\sqrt b+\sqrt C)$. In the degrees from three on their product carries the factor $d^3$, in degree two only $d^2$. After division by $d$ the last sum is therefore at most a multiple of $p$, or of $\sqrt p$ if the degree two is present, times $b+\alpha+C$. This is why the range for odd functions is larger. Since $b>0$, the total is less than $G(d)$ for small $p$.
+
+All constants are explicit, which requires a normal approximation with explicit constants on the cube, also for biased bits. Sections~\ref{sec:normal} to~\ref{sec:scalar} give one with elementary proofs. No theorem of Berry--Esseen type is cited.

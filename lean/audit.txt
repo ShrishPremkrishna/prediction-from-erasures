@@ -1,0 +1,77 @@
+RandomErasures.verifiedMain : RandomErasures.main
+RandomErasures.verifiedPredictions : RandomErasures.mainPredictions
+RandomErasures.verifiedConjecture : RandomErasures.conjecture
+RandomErasures.verifiedCorollary : RandomErasures.corollary
+RandomErasures.verifiedFlips : RandomErasures.corollaryFlips
+RandomErasures.not_withoutBalance : ¬RandomErasures.withoutBalance
+balanced_family : balancedFamily (1 / 40000)
+balanced_mean : balancedMean (1 / 40000)
+refined_NICD : refinedNICD (1 / 40000)
+odd_family : oddFamily (1 / 5000)
+odd_mean : oddMean (1 / 5000)
+halfspaces : halfspaceBound (1 - 1 / 2500)
+@not_unbalancedMean : ∀ {p₀ : ℝ}, 0 < p₀ → ¬unbalancedMean p₀
+ErasureStatement.not_oddMean_large : ¬oddMean (99 / 100)
+@RandomErasures.le_value : ∀ {n : ℕ} {p : ℝ},
+  0 ≤ p →
+    p ≤ 1 →
+      ∀ (f : (Fin n → Bool) → ℝ) (g : Finset (Fin n) → (Fin n → Bool) → ℝ),
+        (∀ (I : Finset (Fin n)) (x : Fin n → Bool), |g I x| ≤ 1) →
+          (∀ (I : Finset (Fin n)) (x y : Fin n → Bool), (∀ i ∈ I, x i = y i) → g I x = g I y) →
+            (∑ I, RandomErasures.prob p I * RandomErasures.mean fun x => f x * g I x) ≤ RandomErasures.value p f
+@RandomErasures.best_right : ∀ {n : ℕ} {p : ℝ},
+  0 ≤ p →
+    p ≤ 1 →
+      ∀ {f : (Fin n → Bool) → ℝ},
+        (∀ (x : Fin n → Bool), f x = 1 ∨ f x = -1) →
+          RandomErasures.right p f (RandomErasures.bestSign f) = (1 + RandomErasures.value p f) / 2 ∧
+            ∀ (g : Finset (Fin n) → (Fin n → Bool) → ℝ),
+              (∀ (I : Finset (Fin n)) (x : Fin n → Bool), g I x = 1 ∨ g I x = -1) →
+                (∀ (I : Finset (Fin n)) (x y : Fin n → Bool), (∀ i ∈ I, x i = y i) → g I x = g I y) →
+                  RandomErasures.right p f g ≤ (1 + RandomErasures.value p f) / 2
+RandomErasures.value_const : ∀ (n : ℕ) (p : ℝ), (RandomErasures.value p fun x => 1) = 1
+RandomErasures.const_large : ∀ (n : ℕ) {p : ℝ}, p < 1 → 2 / Real.pi * Real.arcsin √p < RandomErasures.value p fun x => 1
+@RandomErasures.supremum : ∀ {p : ℝ},
+  0 < p →
+    p ≤ 1 / 40000 →
+      Filter.Tendsto (fun m => RandomErasures.value p (RandomErasures.maj m)) Filter.atTop
+          (nhds (2 / Real.pi * Real.arcsin √p)) →
+        have V :=
+          {y |
+            ∃ n f,
+              (∀ (x : Fin n → Bool), f x = 1 ∨ f x = -1) ∧ RandomErasures.mean f = 0 ∧ RandomErasures.value p f = y};
+        IsLUB V (2 / Real.pi * Real.arcsin √p) ∧ 2 / Real.pi * Real.arcsin √p ∉ V
+@RandomErasures.value_dictator : ∀ {n : ℕ} (i : Fin n) (p : ℝ), RandomErasures.value p (RandomErasures.dictator i) = p
+@RandomErasures.dictator_half : ∀ {n : ℕ} (i : Fin n),
+  RandomErasures.value (1 / 2) (RandomErasures.dictator i) = 2 / Real.pi * Real.arcsin √(1 / 2)
+@RandomErasures.dictator_large : ∀ {n : ℕ} (i : Fin n) {p : ℝ},
+  1 / 2 < p → p < 1 → 2 / Real.pi * Real.arcsin √p < RandomErasures.value p (RandomErasures.dictator i)
+'RandomErasures.verifiedMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedPredictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedCorollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedFlips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.not_withoutBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.balanced_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.balanced_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.refined_NICD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.odd_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.odd_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.halfspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.not_unbalancedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.not_oddMean_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.le_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.best_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.value_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.const_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.value_dictator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.dictator_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.dictator_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Erasure.G_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Erasure.EI_dev_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Erasure.prob_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Erasure.prob_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Erasure.Setup.identity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Erasure.Scalar.scalarProduct_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Noise.SteinTest.third_le' depends on axioms: [propext, Classical.choice, Quot.sound]

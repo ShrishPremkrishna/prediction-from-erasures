@@ -1,0 +1,44 @@
+\section{Coefficients, masks and the reduction}\label{sec:walsh}
+Throughout $K=2/\pi$, $\kappa=\sqrt K$, $s=\frac34$ and $d=\sqrt p$. For numerical comparisons $.79788<\kappa<.79789$ and $.63661<K<.63663$ suffice. We write $\varphi$ and $\Phi$ for the standard normal density and distribution function, $g$ without index for a standard normal variable, and $\sgn0=0$. So $\E\abs g=\kappa$.
+
+For $A\subseteq[n]$ put $X_A=\prod_{i\in A}X_i$ and $\widehat F_A=\E F(X)X_A$. These functions form an orthonormal basis, so $\langle F,L\rangle=\E FL=\sum_A\widehat F_A\widehat L_A$ and $\norm F^2=\langle F,F\rangle$. If $F$ depends only on the coordinates in $I$, then $\widehat F_A=0$ unless $A\subseteq I$. For $0\le t\le1$ let $T_t$ be the operator that multiplies the coefficient $A$ by $t^{\abs A}$. Then $T_tF(x)=\E F(Y)$ for independent bits $Y_i$ of mean $tx_i$. On families $L=(L_A)$ of coefficients, and on functions through their coefficients, we use the seminorm
+\[
+ \nst L^2=\sum_{\abs A\ge3}s^{2(\abs A-3)}L_A^2,\qquad\text{so}\quad\nst F\le s^{-3}\norm{T_sF},\quad\nst F\le\norm F .
+\]
+
+A set $I$ of revealed coordinates is called a \emph{mask}, and $\E_I$ is the mean over the masks. For every $A\subseteq[n]$ and every function $U$ of the mask
+\begin{equation}\label{eq:mask}
+ \E_I\one_{A\subseteq I}\,U(I)=p^{\abs A}\,\E_I\,U(I\cup A).
+\end{equation}
+
+\begin{lemma}\label{lem:contract}
+If $L_I$ are coefficient families with $L_I(A)=0$ for $A\not\subseteq I$, then $\bigl(d^{-\abs A}\E_IL_I(A)\bigr)^2\le\E_IL_I(A)^2$ for every $A$.
+\end{lemma}
+\begin{proof}
+Use Cauchy's inequality with the factor $\one_{A\subseteq I}$, whose mean square is $p^{\abs A}=d^{2\abs A}$.
+\end{proof}
+
+Let $f$ and the predictions $g_I$ have values in $[-1,1]$. With $q_A=d^{-\abs A}\E_I\widehat{g_I}_A$ and $q=(q_{\{i\}})_i\in\R^n$ the lemma gives
+\begin{equation}\label{eq:expand}
+ \E fg_I=\sum_Ad^{\abs A}\widehat f_Aq_A,\qquad\sum_Aq_A^2\le1,\qquad\abs{q_i}\le d .
+\end{equation}
+The last bound follows from $\abs{\widehat{g_I}_{\{i\}}}\le\one_{i\in I}$.
+
+\subsection*{The reduction}
+We prove both parts of Theorem~\ref{thm:main} at the same time. In the \emph{balanced case} $p\le1/40000$ and $\widehat f_\emptyset=0$. In the \emph{odd case} $p\le1/5000$, $\widehat f_\emptyset=0$ and $\widehat f_A=0$ for $\abs A=2$. An odd function satisfies the conditions of the second case. No symmetry of the $g_I$ is used. Suppose, for a contradiction, that
+\begin{equation}\label{eq:contra}
+ \E fg_I\ge G(d).
+\end{equation}
+Since $G(d)\ge Kd$, \eqref{eq:expand} and Cauchy's inequality give
+\[
+ K^2\le\Bigl(\sum_{\abs A\ge1}d^{\abs A-1}\widehat f_Aq_A\Bigr)^2\le\abs q^2+\sum_{\abs A\ge2}d^{2(\abs A-1)}q_A^2\le\abs q^2+p .
+\]
+Hence $\abs q\ge K-p>0$, as $(K-p)^2\le K^2-p$ for $p\le2K-1$. In particular $n\ge1$. From now on
+\[
+ v=\frac q{\abs q},\qquad\lambda=\frac{\abs q}\kappa,\qquad B=\sum_iv_i^4,\qquad b=\frac Bp .
+\]
+Then $\abs v=1$, $B>0$, and by~\eqref{eq:expand}
+\begin{equation}\label{eq:max}
+ \max_iv_i^2\le\frac p{(K-p)^2}\le2.5\,p .
+\end{equation}
+Some $v_i$ may be zero. The contradiction comes at the end of Section~\ref{sec:masks}.

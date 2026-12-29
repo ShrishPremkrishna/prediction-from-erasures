@@ -1,0 +1,38 @@
+\section{Estimates on one cube}\label{sec:cube}
+Let $v$ be a unit vector, $U=v\cdot X$ and $B=\sum_iv_i^4$. For $F:\{-1,1\}^n\to[-1,1]$ put
+\[
+ \alpha(F,v)=\E\bigl(1-F(X)\sgn U\bigr)\min(\abs U,1).
+\]
+This is the cost of a disagreement of $F$ with the sign of $U$. We have $0\le \alpha(F,v)\le2$, and points with $U=0$ cost nothing. The proof of the theorem uses the following four statements about a single cube. They hold for all $n$, all unit vectors $v$ and all such $F$, without symmetry, and $\alpha$ stands for $\alpha(F,v)$.
+
+\begin{proposition}[absolute moments]\label{prop:abs}
+\begin{equation}\label{eq:abs}
+ \bigl|\E\abs U-\kappa\bigr|\le B .
+\end{equation}
+If $0<p=d^2\le1/2000$ and $\max_iv_i^2\le2.5p$, then
+\begin{equation}\label{eq:sparse}
+ \kappa\Bigl(\kappa-\frac{\E\abs{v_I\cdot X}}d\Bigr)>.019\,\frac Bp .
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[scalar product]\label{prop:scalar}
+For $0<z\le\frac12$
+\begin{equation}\label{eq:scalar}
+ \langle F,H(zv)\rangle\le G(z)+\kappa z(\E\abs U-\kappa)-\kappa z\alpha+z^3(15B+3\alpha).
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[smoothed difference]\label{prop:smooth}
+\begin{equation}\label{eq:smooth}
+ s^{-3}\norm{T_s(F-H(v))}\le25\sqrt B+6\sqrt\alpha .
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[degree two]\label{prop:two}
+Let $P_2F$ be the part of $F$ of degree two. Then
+\begin{equation}\label{eq:two}
+ \norm{P_2F}\le3.4\sqrt B+4.4\sqrt\alpha .
+\end{equation}
+\end{proposition}
+
+In~\eqref{eq:sparse} the bits of $X$ outside $I$ do not matter, so $v_I\cdot X$ is the sum over the revealed bits, and the mean is over $I$ and $X$. The proof of~\eqref{eq:scalar} in Section~\ref{sec:scalar} gives $10$ and $1$ in place of $15$ and $3$. The proof of the theorem uses $15$ and $3$. We prove the four propositions in Sections~\ref{sec:normal} to~\ref{sec:scalar}, after the proof of the theorem.

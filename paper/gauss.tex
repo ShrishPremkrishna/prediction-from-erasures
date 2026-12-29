@@ -1,0 +1,35 @@
+\section{The Gaussian polynomial}\label{sec:gauss}
+Let $\gamma_1=\kappa$, $\gamma_{j+2}=-j\gamma_j$ for odd $j\ge1$, and $\gamma_j=0$ for even $j$. For a vector $v\in\R^n$ let $H(v)$ be the function on the cube with the coefficients
+\[
+ H(v)_A=\gamma_{\abs A}\prod_{i\in A}v_i ,
+\]
+and $H_j(v)$ its part of degree $j$. Then $H(tv)=T_tH(v)$. If $\sum_iv_i^4$ is small for a unit vector $v$, then $H(v)$ is close to the sign of $v\cdot X$, in the sense of~\eqref{eq:smooth} with $F=\sgn(v\cdot X)$, where $\alpha=0$. The numbers $a_j=\gamma_j^2/j!$ satisfy $a_1=K$ and $a_{j+2}=a_j\,j^2/((j+1)(j+2))$. These are the coefficients of $G$, so
+\begin{equation}\label{eq:arcsin}
+ G(t)=\sum_{j\ \mathrm{odd}}a_jt^j\quad(0\le t\le1),\qquad\sum_ja_j=G(1)=1 .
+\end{equation}
+
+\begin{lemma}\label{lem:tuple}
+Let $\abs v=1$, $B=\sum_iv_i^4$ and $j\ge1$ odd. Then
+\[
+ \Bigl(1-\binom j2B\Bigr)a_j\le\norm{H_j(v)}^2\le a_j ,
+ \qquad
+ \sum_{\abs A=j}H(v)_A^2\Bigl(\sum_{i\in A}\frac{v_i^2}p\Bigr)^2\le a_jj^2\sum_i\frac{v_i^6}{p^2}\quad(p>0).
+\]
+\end{lemma}
+\begin{proof}
+The sum of $j!\prod_{i\in A}v_i^2$ over the sets $A$ of size $j$ is the total weight of the $j$-tuples with distinct entries, if a tuple $(i_1,\ldots,i_j)$ has weight $\prod_kv_{i_k}^2$. All $j$-tuples have total weight $1$, and those with equal entries in two given places have weight $B$. This gives the first two bounds, also for $j>n$. For the last one use $(\sum_kv_{i_k}^2)^2\le j\sum_kv_{i_k}^4$ and enlarge the sum to all tuples. Each of the $j$ terms then contributes $\sum_iv_i^6$.
+\end{proof}
+
+\begin{lemma}\label{lem:series}
+If $\abs v=1$, then $\norm{H(v)}\le1$, $\nst{H(v)}\le.4$, and for $0<d^2\le1/2000$
+\begin{equation}\label{eq:J}
+ \langle H(v),H(dv)\rangle\ge G(d)-d^3B .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:sum25}
+ \sum_{j\ge3\ \mathrm{odd}}s^{2(j-3)}a_j\,\frac{j^2(2+2.5j^2)}4\le25 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first norm follows from Lemma~\ref{lem:tuple} and~\eqref{eq:arcsin}. As $a_j$ decreases, $\nst{H(v)}^2\le a_3/(1-s^4)<.16$. By the lower bound of Lemma~\ref{lem:tuple} the left side of~\eqref{eq:J} is at least $G(d)-B\sum_{j\ge3}\binom j2a_jd^j$. The ratio of consecutive terms of this sum is $d^2j/(j-1)\le4d^2$, and its first term is $3a_3d^3$ with $a_3=K/6$. So the sum is less than $.4d^3$. In~\eqref{eq:sum25} the terms for $j=3,5,7,9$ are below $5.85$, $6.10$, $4.35$ and $2.54$, and from $j=9$ on the ratio of consecutive terms is at most $s^4((j+2)/j)^3<.58$. The sum is below $5.85+6.10+4.35+2.54/.42<25$.
+\end{proof}

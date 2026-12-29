@@ -1,0 +1,14 @@
+\section{Halfspaces}\label{sec:half}
+\begin{proof}[Proof of Corollary~\ref{cor:half}]
+Let $f(x)=\sgn(a\cdot x-t)$ with a fixed value at ties. A small change of $t$ removes the ties and does not change $f$, since $a\cdot x$ has finitely many values. Following Gopi~\cite[Proposition~12]{Go}, pass to the function
+\[
+ F(x_0,x)=x_0f(x_0x)=\sgn(a\cdot x-tx_0)
+\]
+on $n+1$ bits. It is odd and has no ties. If $S_r(f)=e+o$ are the contributions of the even and the odd degrees, then $S_r(F)=re+o\le S_r(f)$.
+
+Write $F(X)=\sgn(v\cdot X)$ and let $X^I$ be $X$ with the bits in $I$ flipped. As prediction take $g_I(X)=\sgn(v_I\cdot X)$. By Peres' observation~\cite{Peres} it equals $F(X)$ whenever $F(X)\ne F(X^I)$, because $2v_I\cdot X=v\cdot X-v\cdot X^I$. Since $X^I$ is uniform and $g_I(X^I)=-g_I(X)$, we have $\E F(X)g_I(X)=-\E F(X^I)g_I(X)$, and therefore
+\[
+ \E F(X)g_I(X)=\frac12\,\E\bigl(F(X)-F(X^I)\bigr)g_I(X)=\Pr\bigl(F(X)\ne F(X^I)\bigr)=\frac{1-S_{1-2p}(F)}2 .
+\]
+By Theorem~\ref{thm:main}(ii) this is less than $G(\sqrt p)$ for $0<p\le1/5000$. With $r=1-2p$ we have $1-2G(\sqrt p)=G(r)$, so $S_r(f)\ge S_r(F)>G(r)$ for $1-1/2500\le r<1$. The same reduction is~\cite[Lemma~1]{Er}. For the statement about flips use that $f$ changes with probability $(1-S_r(f))/2$.
+\end{proof}

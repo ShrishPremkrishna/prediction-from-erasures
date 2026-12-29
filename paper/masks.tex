@@ -1,0 +1,141 @@
+\section{Averages over the masks and proof of the theorem}\label{sec:masks}
+We use the reduction of Section~\ref{sec:walsh}. For a mask $I$ let
+\[
+ M=\abs{v_I},\qquad u=\frac Md,\qquad V=v_I\cdot X,\qquad B_I=\sum_iw_i^4,\qquad \alpha_I=\alpha(g_I,w),
+\]
+where $w=w_I=v_I/M$. If $M=0$ we put $w=0$ and $\alpha_I=B_I=0$. All these depend on $I$. Further let $\alpha=\alpha(f,v)$ and $C=\E_I\,u\alpha_I$. If $M=0$, then $V=0$ and $H(v_I)=0$, but $g_I$ need not vanish, since $I$ may contain coordinates with $v_i=0$.
+
+\begin{lemma}\label{lem:masks}
+$\E_Iu^2=1$, $\E_I(u^2-1)^2=(1-p)b$ and $\E_Iu^4B_I=b$. Moreover
+\begin{gather*}
+ \sqrt{\E_IB_I}\le2\sqrt b,\qquad\E_I\alpha_I\le2C+4b,\qquad\E_Iu^3B_I\le2.3b,\qquad\E_Iu^3\alpha_I\le4C+2b,\\
+ \Pr(M=0)\le b,\qquad\Pr(u^2<\tfrac12)\le4b,
+\end{gather*}
+and $\E_I(u(I\cup S)^2-1)^2\le b+\bigl(\sum_{i\in S}v_i^2/p\bigr)^2$ for every fixed set $S$ of coordinates.
+\end{lemma}
+\begin{proof}
+We have $u^2-1=\sum_i(\one_{i\in I}-p)v_i^2/p$, a sum of independent terms of mean zero, and $u^4B_I=\sum_{i\in I}v_i^4/p^2$. This gives the three identities. For $I\cup S$ the terms with $i\in S$ are replaced by the constants $(1-p)v_i^2/p$. The bound for $\E_IB_I$ follows from $\sqrt{B_I}\le u^2\sqrt{B_I}+\abs{1-u^2}$ and the triangle inequality in $L^2$. On $\{u<\frac12\}$ we have $1\le\frac{16}9(u^2-1)^2$, $\alpha_I\le2$ and $u^3B_I\le\frac18$. On $\{u\ge\frac12\}$ we have $\alpha_I\le2u\alpha_I$ and $u^3B_I\le2u^4B_I$. This gives the bounds for $\E_I\alpha_I$ and $\E_Iu^3B_I$. If $u\le2$ then $u^3\alpha_I\le4u\alpha_I$, and if $u>2$ then $u^3\alpha_I\le2u^3\le u^4\le\frac{16}9(u^2-1)^2$. The two probabilities follow from $\E_I(u^2-1)^2\le b$.
+\end{proof}
+
+\begin{lemma}\label{lem:lambda}
+$K-p\le\kappa\lambda\le\kappa$ and $1-\lambda\le4\sqrt b+3\sqrt C$.
+\end{lemma}
+\begin{proof}
+The lower bound for $\kappa\lambda=\abs q$ is in Section~\ref{sec:walsh}. Since $\abs q=\sum_iq_iv_i=\E g_IV/d\le\E\abs V/d$, \eqref{eq:sparse} gives the upper bound. By~\eqref{eq:abs} on each mask,
+\[
+ \Bigl|\frac{\E\abs V}d-\kappa\Bigr|\le\kappa\,\E_I\abs{u-1}+\E_IuB_I\le(\kappa+2)\sqrt b,
+\]
+as $\abs{u-1}\le\abs{u^2-1}$, $B_I^2\le B_I$ and $\E_Iu^2=1$. Let $T=w\cdot X$ and $\Delta=1-g_I(X)\sgn T\in[0,2]$. As $T^2\le(1+T^2)\min(\abs T,1)$, Cauchy's inequality gives
+\[
+ 0\le\frac{\E(\abs V-g_IV)}d=\E u\Delta\abs T\le\sqrt{\E u\Delta\min(\abs T,1)}\,\sqrt{\E2u(1+T^2)}\le2\sqrt C .
+\]
+Hence $\kappa(1-\lambda)\le(\kappa+2)\sqrt b+2\sqrt C$. Divide by $\kappa$.
+\end{proof}
+
+\begin{lemma}\label{lem:tangent}
+Let $F_0(x)=G(\sqrt x)-K\sqrt x$. For $0\le x\le\frac14$ and $0<p=d^2\le1/2000$
+\[
+ F_0(x)\le F_0(p)+F_0'(p)(x-p)+(x-p)^2/d,\qquad F_0(p)\ge0,\quad F_0'(p)\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+On $(0,\frac14]$
+\[
+ F_0'(x)=\frac K2\,\frac{\sqrt x}{\sqrt{1-x}\,(1+\sqrt{1-x})}\ge0,\qquad
+ 0\le F_0''(x)\le\frac K4\,\frac1{\sqrt x\,(1-x)^{3/2}}\le\frac1{4\sqrt x}.
+\]
+So $\abs{F_0'(y)-F_0'(p)}\le\frac12\abs{\sqrt y-\sqrt p}\le\abs{y-p}/(2d)$ for $0<y\le\frac14$, and the mean value theorem for $F_0(y)-F_0'(p)y$ gives the claim, by continuity also at $x=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:gscalar}
+$\E_I\langle g_I,H(v_I)\rangle\le\kappa\,\E\abs V-\kappa dC+G(d)-Kd+d^3(42b+12C)$.
+\end{lemma}
+\begin{proof}
+We claim that for every mask
+\begin{equation}\label{eq:pointwise}
+ \langle g_I,H(v_I)\rangle\le\kappa\,\E_X\abs V-\kappa M\alpha_I+\Lambda+M^3(15B_I+3\alpha_I)+2\cdot\one_{M>1/2},
+\end{equation}
+where $\Lambda$ is the right side of Lemma~\ref{lem:tangent} at $x=M^2$. For $0<M\le\frac12$ this is~\eqref{eq:scalar} for $F=g_I$, $z=M$ and the unit vector $w$, because $\E_X\abs V=M\E_X\abs{w\cdot X}$ and $G(M)=KM+F_0(M^2)$. For $M=0$ the left side is zero and $\Lambda\ge F_0(0)=0$. For $M>\frac12$ the left side is at most $\norm{H(v_I)}\le1$. On the right $\Lambda\ge0$, and $\E_X\abs V-M\alpha_I\ge-M\,\E_X\abs{w\cdot X}\ge-1$ since $\alpha_I\le2\,\E_X\abs{w\cdot X}$. So the right side is at least $2-\kappa>1$.
+
+Now average over $I$. As $\E_IM^2=p$, the linear term of $\Lambda$ drops out, and the quadratic term is at most $p^2b/d=d^3b$. Lemma~\ref{lem:masks} gives $\E_IM^3(15B_I+3\alpha_I)\le d^3(15\cdot2.3b+3(4C+2b))$. Finally $\Pr(M>\frac12)\le p^2b/(\frac14-p)^2\le17d^4b$. As $d\le.0142$, the coefficient of $d^3b$ is at most $1+34.5+6+34d\le42$.
+\end{proof}
+
+\begin{lemma}\label{lem:normalize}
+$\E_I\nst{H(v_I/d)-H(w)}^2\le25b$.
+\end{lemma}
+\begin{proof}
+For odd $j\ge3$ we have $H_j(v_I/d)=u^jH_j(w)$. If $u\le1$, then $0\le1-u^j\le\frac j2(1-u^2)$. By Lemmas~\ref{lem:tuple} and~\ref{lem:masks} these masks contribute at most $\frac{j^2}4a_jb$ to the mean square of the difference in degree $j$. If $u>1$, the difference is $(1-u^{-j})H_j(v_I/d)$ and $0\le1-u^{-j}\le\frac j2(u^2-1)$. For $\abs S=j$, \eqref{eq:mask} gives
+\[
+ \E_IH(v_I/d)_S^2\,(u^2-1)^2=H(v)_S^2\,\E_I\bigl(u(I\cup S)^2-1\bigr)^2\le H(v)_S^2\Bigl(b+\Bigl(\sum_{i\in S}\frac{v_i^2}p\Bigr)^2\Bigr).
+\]
+Sum over $S$ with Lemma~\ref{lem:tuple} and $\sum_iv_i^6/p^2\le2.5b$, from~\eqref{eq:max}. These masks contribute at most $\frac{j^2}4a_j(1+2.5j^2)b$. Add both bounds, multiply by $s^{2(j-3)}$ and use~\eqref{eq:sum25}.
+\end{proof}
+
+\begin{lemma}\label{lem:q}
+$\nst{q-\lambda H(v)}\le70\sqrt b+10\sqrt C$ and $\bigl(\sum_{\abs A=2}q_A^2\bigr)^{1/2}\le7.1\sqrt b+5.3\sqrt C$. Here $q$ stands for the family $(q_A)$.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:mask}, $d^{-\abs A}\E_IH(v_I/d)_A=H(v)_A$ for every $A$. So Lemma~\ref{lem:contract}, applied to $g_I-H(v_I/d)$, gives
+\[
+ \nst{q-H(v)}\le\bigl(\E_I\nst{g_I-H(v_I/d)}^2\bigr)^{1/2}.
+\]
+Replacing $H(v_I/d)$ by $H(w)$ costs $5\sqrt b$ by Lemma~\ref{lem:normalize}. For $M>0$ use~\eqref{eq:smooth} on $g_I-H(w)$, and for $M=0$ use $\nst{g_I}\le1$. By Lemma~\ref{lem:masks} the root mean square of $\nst{g_I-H(w)}$ is at most
+\[
+ 25\cdot2\sqrt b+6\sqrt{2C+4b}+\sqrt b\le63\sqrt b+6\sqrt2\sqrt C .
+\]
+Finally $\nst{(1-\lambda)H(v)}\le.4(4\sqrt b+3\sqrt C)$ by Lemmas~\ref{lem:lambda} and~\ref{lem:series}. The sum of the coefficients is $5+63+1.6\le70$ for $\sqrt b$ and $6\sqrt2+1.2\le10$ for $\sqrt C$.
+
+By Lemma~\ref{lem:contract} the square of the second norm is at most $\E_I\norm{P_2g_I}^2$. If $u^2\ge\frac12$ then $\norm{P_2g_I}\le3.4\sqrt{B_I}+4.4\sqrt{\alpha_I}$ by~\eqref{eq:two}. Otherwise it is at most $1$. Take the function that is $3.4\sqrt{B_I}$ or $1$ in these two cases, and the function $4.4\sqrt{\alpha_I}\one_{u^2\ge1/2}$. Their mean squares are at most $(4\cdot3.4^2+4)b\le7.1^2b$ and $4.4^2\sqrt2\,C\le5.3^2C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Under the assumption~\eqref{eq:contra} we have
+\begin{equation}\label{eq:identity}
+\begin{split}
+ \E fg_I={}&\lambda\langle f,H(dv)\rangle+\E_I\langle g_I,H(v_I)\rangle-\lambda\langle H(v),H(dv)\rangle\\
+ &+\sum_{\abs A\ge2}d^{\abs A}\bigl(\widehat f_A-H(v)_A\bigr)\bigl(q_A-\lambda H(v)_A\bigr).
+\end{split}
+\end{equation}
+Indeed $\E_I\langle g_I,H(v_I)\rangle=\sum_Ad^{\abs A}H(v)_Aq_A$ since $\widehat{g_I}_A=0$ for $A\not\subseteq I$. If the last sum ran over all $A$, \eqref{eq:identity} would be the expansion of the product. For $\abs A=1$ the second factor is zero because $q_i=\lambda\kappa v_i$, and for $A=\emptyset$ the product is $\widehat f_\emptyset q_\emptyset=0$.
+
+Now bound the first term by~\eqref{eq:scalar} with $z=d$, the second by Lemma~\ref{lem:gscalar} and the third by~\eqref{eq:J}. We use $\kappa\,\E\abs V-Kd<-.019\,bd$ from~\eqref{eq:sparse}, $\E\abs U-\kappa\le B=pb$ from~\eqref{eq:abs} and $K-p\le\kappa\lambda\le\kappa$, so that $0\le\lambda\le1$. The first three terms of~\eqref{eq:identity} are at most
+\[
+ G(d)+d\Bigl[-.019b-(K-p)\alpha-\kappa C+\kappa pb+p\bigl(16pb+3\alpha+42b+12C\bigr)\Bigr].
+\]
+In the last sum of~\eqref{eq:identity} we have $d^j\le d^3s^{2(j-3)}$ for $j\ge3$, as $d\le s^2$. By~\eqref{eq:smooth}, Lemma~\ref{lem:q} and $\sqrt B=d\sqrt b$ the degrees from three on contribute at most
+\[
+ d\cdot p\,\bigl(25d\sqrt b+6\sqrt\alpha\bigr)\bigl(70\sqrt b+10\sqrt C\bigr).
+\]
+The degree two contributes $d^2\sum_{\abs A=2}\widehat f_Aq_A$, since $H(v)$ has no such coefficients. In the odd case this is zero. In the balanced case it is at most
+\[
+ d\cdot d\,\bigl(3.4d\sqrt b+4.4\sqrt\alpha\bigr)\bigl(7.1\sqrt b+5.3\sqrt C\bigr)
+\]
+by~\eqref{eq:two} and Lemma~\ref{lem:q}. Put $\delta=d$ in the balanced case and $\delta=0$ in the odd case, and use $\sqrt{\alpha C}\le\frac12(\alpha+C)$. Altogether
+\begin{equation}\label{eq:final}
+ \frac{\E fg_I-G(d)}d\le-r_bb-r_\alpha\alpha-r_CC+t_\alpha\sqrt{\alpha b}+t_C\sqrt{Cb}
+\end{equation}
+with
+\begin{align*}
+ r_b&=.019-p\,(.798+16p+42+1750d)-24.14\,\delta d,& t_\alpha&=420p+31.24\,\delta,\\
+ r_\alpha&=.6366-34p-11.66\,\delta,& t_C&=250dp+18.02\,\delta d,\\
+ r_C&=.7978-42p-11.66\,\delta .
+\end{align*}
+All errors grow with $p$, so it is enough to insert the largest $p$ of each case. This gives the bounds
+
+\medskip
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+case&$p\le$&$d\le$&$r_b\ge$&$r_\alpha\ge$&$r_C\ge$&$t_\alpha\le$&$t_C\le$\\ \midrule
+balanced&$1/40000$&$.005$&$.017$&$.57$&$.73$&$.167$&$.0005$\\
+odd&$1/5000$&$.01415$&$.005$&$.62$&$.78$&$.108$&$.0009$\\ \bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+\noindent
+In both cases $t_\alpha^2/(4r_\alpha)+t_C^2/(4r_C)<r_b$. Completing squares, the right side of~\eqref{eq:final} is at most $-cb$ with some $c>0$. As $b>0$, this contradicts~\eqref{eq:contra}. So $\E fg_I<G(d)$ for all predictions, in particular for the best one.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sup}]
+Theorem~\ref{thm:main}(i) gives the strict upper bound. By the limit for majorities cited in Section~\ref{sec:intro} it cannot be lowered.
+\end{proof}

@@ -1,0 +1,108 @@
+\section{The scalar product}\label{sec:scalar}
+We prove Proposition~\ref{prop:scalar}, with $10$ and $1$ in place of $15$ and $3$. First we compare the mean of a smooth function of $U$ with its Gaussian mean, with an error of order $B$ and not only $\sqrt B$. This uses Stein's equation.
+
+For a Lipschitz function $r:\R\to\R$ let
+\begin{equation}\label{eq:stein}
+ P_r(x)=\frac1{\varphi(x)}\int_{-\infty}^x\bigl(r(y)-\E r(g)\bigr)\varphi(y)\,dy,\qquad\text{so}\quad P_r'(x)=xP_r(x)+r(x)-\E r(g) .
+\end{equation}
+
+\begin{lemma}\label{lem:stein}
+\textup{(a)} If $r$ has the Lipschitz constant $L$, then $\abs{P_r}\le5L$, $\abs{xP_r'(x)}\le3L$ and $\abs{P_r'}\le7L$.
+
+\textup{(b)} Let $q$ be even, Lipschitz and twice continuously differentiable, and let $\abs{q'''}\le\Gamma$ on $\R\setminus\{0\}$. Then $P=P_q$ is three times differentiable, $\abs{P''}\le\Gamma/3$ and $\abs{P'''}\le12\,\Gamma$.
+\end{lemma}
+\begin{proof}
+(a) Since $\E\abs g\le1$, we have $\abs{r(x)-\E r(g)}\le L(\abs x+1)$. Let $x\ge0$, $N=1-\Phi(x)$ and $m=\int_x^\infty(y-x)\varphi(y)\,dy=\varphi(x)-xN\ge0$. The integral in~\eqref{eq:stein} is also $-\int_x^\infty(r-\E r(g))\varphi$, so the Lipschitz condition gives
+\[
+ P_r(x)\varphi(x)=-(r(x)-\E r(g))N+\delta,\qquad\abs\delta\le Lm .
+\]
+With $N\le4\varphi(x)$ from~\eqref{eq:mills} it follows that $\abs{P_r(x)}\varphi(x)\le L(x+1)N+Lm=L(N+\varphi(x))\le5L\varphi(x)$. Moreover
+\[
+ P_r'(x)\varphi(x)=x\delta+(r(x)-\E r(g))(\varphi(x)-xN)=x\delta+(r(x)-\E r(g))\,m .
+\]
+We have $xm\le\int_x^\infty y(y-x)\varphi(y)\,dy=N$, hence $x^2m\le xN\le\varphi(x)$, and with $m\le\varphi(x)$ also $xm\le\frac12(1+x^2)m\le\varphi(x)$. So $\abs{xP_r'(x)}\varphi(x)\le L(2x^2+x)m\le3L\varphi(x)$. For $x<0$ reflect: $P_r(x)=-P_{\tilde r}(-x)$ with $\tilde r(y)=r(-y)$. The third bound follows from the second for $\abs x\ge1$ and from $\abs{P_r'}\le\abs x\abs{P_r}+\abs{r-\E r(g)}\le7L$ for $\abs x\le1$.
+
+(b) Differentiating~\eqref{eq:stein} we get
+\[
+ P''=P+xP'+q',\qquad P'''=xP''+2P'+q'',\qquad P''''=xP'''+3P''+q'''\quad(x\ne0).
+\]
+By (a) $P''$ is bounded. As $q$ is even, $P$ is odd and $P''(0)=P(0)+q'(0)=0$. Let $R$ be $P''$ or $-P''$ and suppose that $R(x_0)>\Gamma/3$ for some $x_0$. For small $\varepsilon>0$ the function $F(x)=R(x)-\Gamma/3-\varepsilon(1+x^2)$ is positive at $x_0$. It tends to $-\infty$ on both sides, so it has a maximum at some $y$ with $F(y)>0$. As $F(0)<0$, we have $y\ne0$. From $F'(y)=0$ we get $R'(y)=2\varepsilon y$, and therefore
+\[
+ F''(y)=yR'(y)+3R(y)\pm q'''(y)-2\varepsilon>2\varepsilon y^2+3\bigl(\tfrac\Gamma3+\varepsilon(1+y^2)\bigr)-\Gamma-2\varepsilon>0,
+\]
+which is impossible at a maximum. So $\abs{P''}\le\Gamma/3$.
+
+The function $r=q''+2P'$ has the Lipschitz constant $\Gamma+\frac23\Gamma=\frac53\Gamma$, and $P'''=xP''+r$, that is, $(P''\varphi)'=r\varphi$. Since $P''\varphi$ vanishes at $\pm\infty$, we have $\E r(g)=0$ and $P''=P_r$. By (a) $\abs{P'''}=\abs{P_r'}\le7\cdot\frac53\Gamma\le12\,\Gamma$.
+\end{proof}
+
+\begin{lemma}\label{lem:lind}
+If $q$ is as in Lemma~\textup{\ref{lem:stein}(b)}, then $\abs{\E q(U)-\E q(g)}\le4\,\Gamma B$.
+\end{lemma}
+\begin{proof}
+Let $P=P_q$. For $x\le y$ let $T(y)=P(y)-P(x)-\frac{y-x}2(P'(x)+P'(y))$ be the error of the trapezoidal rule. Then $T(x)=T'(x)=0$ and $T''(y)=-\frac{y-x}2P'''(y)$, so $\abs{T(y)}\le12\,\Gamma(y-x)^3/12=\Gamma(y-x)^3$. Apply this to the two values of $U$ that differ in the bit $X_i$, at distance $2\abs{v_i}$, and average over $X$. Half of the difference of $P$ gives $\E X_iP(U)$, up to the sign of $v_i$, and we get
+\[
+ \abs{\E X_iP(U)-v_i\,\E P'(U)}\le\tfrac12\,\Gamma\,(2\abs{v_i})^3=4\,\Gamma\abs{v_i}^3 .
+\]
+Multiply by $\abs{v_i}$ and sum: $\abs{\E UP(U)-\E P'(U)}\le4\,\Gamma B$. By~\eqref{eq:stein} $\E q(U)-\E q(g)=\E P'(U)-\E UP(U)$.
+\end{proof}
+
+From now on $0<z\le\frac12$, $\rho=1-z^2\ge\frac34$, $\beta=z/\sqrt\rho$ and $\alpha=\alpha(F,v)$. Then $\Psi_z(x)=\kappa\int_0^{\beta x}e^{-y^2/2}\,dy$.
+
+\begin{lemma}\label{lem:error}
+$\E F\,\Psi_z(U)\le G(z)+\kappa z(\E\abs U-\kappa)-\kappa z\alpha+\frac{11}2z^3B$.
+\end{lemma}
+\begin{proof}
+The function $\Psi_z$ is odd and increasing. For $0\le x\le1$ we have $\Psi_z(x)\ge\kappa\beta x(1-\beta^2x^2/6)\ge\kappa\beta x\sqrt\rho=\kappa zx$, because $\beta^2/6\le\frac29z^2$ and $\sqrt\rho\le1-z^2/2$. So $\abs{\Psi_z(x)}\ge\kappa z\min(\abs x,1)$ for all $x$. As $F\,\Psi_z(U)=\abs{\Psi_z(U)}-(1-F\sgn U)\abs{\Psi_z(U)}$, we get $\E F\,\Psi_z(U)\le\E\abs{\Psi_z(U)}-\kappa z\alpha$.
+
+With an independent normal variable $g'$ we have $\Psi_z(g)=\E_{g'}\sgn(zg+\sqrt\rho\,g')$. Hence $\E\abs{\Psi_z(g)}=\E\sgn(g)\sgn(zg+\sqrt\rho\,g')=G(z)$ by Sheppard's formula. Let $q(x)=\abs{\Psi_z(x)}-\kappa\beta\abs x$. This function is even, and
+\[
+ q'(x)=\kappa\beta\sgn(x)\bigl(e^{-\beta^2x^2/2}-1\bigr),\qquad q''(x)=-\kappa\beta^3\abs x\,e^{-\beta^2x^2/2},
+\]
+also at $x=0$. So $q$ is Lipschitz and $q''$ is continuous. For $x\ne0$ we have $\abs{q'''(x)}=\kappa\beta^3\abs{1-\beta^2x^2}e^{-\beta^2x^2/2}\le\kappa\beta^3$. Lemma~\ref{lem:lind} with $\Gamma=\kappa\beta^3$ gives
+\[
+ \E\abs{\Psi_z(U)}-G(z)\le\kappa\beta(\E\abs U-\kappa)+4\kappa\beta^3B .
+\]
+Here $\beta^3\le1.54z^3$. Replacing $\kappa\beta$ by $\kappa z$ costs at most $\kappa(\beta-z)B=\kappa z^3B/(\sqrt\rho(1+\sqrt\rho))\le.62\,\kappa z^3B$ by~\eqref{eq:abs}. The sum of the errors is at most $(6.16+.62)\kappa z^3B\le\frac{11}2z^3B$.
+\end{proof}
+
+We use~\eqref{eq:conc} with $\tau=0$ only in the weaker form $\Pr(\abs U\le h)\le h+2\sqrt B$.
+
+\begin{lemma}\label{lem:remainder}
+Let $R=H(zv)-\Psi_z(U)$. Then $\E\sgn(U)R\le2z^3B$.
+\end{lemma}
+\begin{proof}
+We use the notation of the proof of Lemma~\ref{lem:poly}, with $w_j=ztv_j$ and $t>0$. The factor $P_j$ in~\eqref{eq:exchange} does not contain $X_j$. Separate the other factor into its even and its odd part in $X_j$:
+\[
+ E_j=\bigl(1-e^{w_j^2/2}\cos w_j\bigr)+\ii X_j\bigl(w_j-e^{w_j^2/2}\sin w_j\bigr).
+\]
+The numbers $e^{-w^2/2}$ and $\cos w$ both lie between $1-\frac{w^2}2$ and $1-\frac{w^2}2+\frac{w^4}8$. So the even part is at most $\frac18w_j^4e^{w_j^2/2}$ in absolute value. The odd part is the imaginary part of $E_j$, at most $\frac13\abs{w_j}^3e^{w_j^2/2}$ by~\eqref{eq:factor}. With the bound for $P_j$ in~\eqref{eq:factor} we get
+\[
+ \im E_jP_j=Y_j+X_jY_j',\qquad\abs{Y_j}\le\frac{w_j^4}8e^{z^2t^2/2},\qquad\abs{Y_j'}\le\frac{\abs{w_j}^3}3e^{z^2t^2/2},
+\]
+where $Y_j'$ does not depend on $X_j$. The odd part counts only where the bit $j$ can change the sign of $U$: let $U'=U-2v_jX_j$ be the value of $U$ after a flip of $X_j$. Then
+\[
+ \E\sgn(U)X_jY_j'=\tfrac12\,\E\bigl(\sgn U-\sgn U'\bigr)X_jY_j',
+\]
+and $\sgn U'=\sgn U$ if $\abs U>2\abs{v_j}$. So this mean is at most $\frac13\abs{w_j}^3e^{z^2t^2/2}\,\Pr(\abs U\le2\abs{v_j})$ in absolute value. Since $\sum_j\abs{v_j}^3\le\sqrt B$,
+\[
+ \sum_j\abs{v_j}^3\,\Pr(\abs U\le2\abs{v_j})\le\sum_j\abs{v_j}^3\bigl(2\abs{v_j}+2\sqrt B\bigr)\le4B .
+\]
+Altogether
+\[
+ \bigl|\E\sgn(U)\sum_j\im E_jP_j\bigr|\le e^{z^2t^2/2}\bigl(\tfrac18z^4t^4+\tfrac43z^3t^3\bigr)B .
+\]
+Insert this into~\eqref{eq:diff}, where $e^{-t^2/2}e^{z^2t^2/2}=e^{-\rho t^2/2}$. With $KI_2(\rho)=\kappa\rho^{-3/2}\le1.23$ and $KI_3(\rho)=2K\rho^{-2}\le2.27$ we get $\E\sgn(U)R\le\bigl(\frac43\cdot1.23+\frac1{16}\cdot2.27\bigr)z^3B\le2z^3B$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:scalar}]
+If $\abs U\le\sqrt B$ use $\abs{F-\sgn U}\le2$. If $\abs U>\sqrt B$, then $\abs{F-\sgn U}=1-F\sgn U$ and $\sqrt B\le\min(\abs U,1)$, since $B\le1$. So
+\begin{equation}\label{eq:signdist}
+ \sqrt B\,\E\abs{F-\sgn U}\le2\sqrt B\,\Pr(\abs U\le\sqrt B)+\alpha\le6B+\alpha .
+\end{equation}
+By~\eqref{eq:poly} $\abs R\le\frac\kappa3\rho^{-3/2}z^3\sqrt B\le.41z^3\sqrt B$. With Lemmas~\ref{lem:error} and~\ref{lem:remainder}
+\begin{align*}
+ \langle F,H(zv)\rangle&=\E F\,\Psi_z(U)+\E\sgn(U)R+\E(F-\sgn U)R\\
+ &\le G(z)+\kappa z(\E\abs U-\kappa)-\kappa z\alpha+z^3\bigl(\tfrac{11}2B+2B+.41(6B+\alpha)\bigr).
+\end{align*}
+The last bracket is at most $10B+\alpha$. This is more than~\eqref{eq:scalar} asks for.
+\end{proof}
